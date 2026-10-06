@@ -17,16 +17,16 @@ type Solid = {
 };
 
 const solids: Solid[] = [
-  { x: -3.2, y: -0.2, z: -2.4, w: 6.4, h: 0.2, d: 4.8, color: "#e5e0d4" },
-  { x: -3.2, y: 0, z: -2.4, w: 6.4, h: 1.4, d: 0.1, color: "#f7f4ed" },
-  { x: -3.2, y: 0, z: -2.4, w: 0.1, h: 1.4, d: 4.8, color: "#f7f4ed" },
-  { x: 0.8, y: 0, z: -2.4, w: 0.1, h: 1.1, d: 1.6, color: "#f7f4ed" },
-  { x: 0.8, y: 0, z: 0.1, w: 0.1, h: 1.1, d: 2.3, color: "#f7f4ed" },
-  { x: 0.8, y: 0, z: -0.25, w: 2.4, h: 1.1, d: 0.1, color: "#f7f4ed" },
-  { x: -2.8, y: 0.03, z: -1.6, w: 2.7, h: 0.03, d: 2.7, color: "#d9c5ac" },
-  { x: -2.8, y: 0.05, z: -1.9, w: 2.5, h: 0.45, d: 0.75, color: "#f0ede4" },
-  { x: -2.8, y: 0.05, z: -1.2, w: 0.7, h: 0.4, d: 1.7, color: "#f0ede4" },
-  { x: -2.8, y: 0.5, z: -1.9, w: 2.5, h: 0.12, d: 0.12, color: "#c9c4b8" },
+  { x: -3.2, y: -0.2, z: -2.4, w: 6.4, h: 0.2, d: 4.8, color: "var(--surface-soft)" },
+  { x: -3.2, y: 0, z: -2.4, w: 6.4, h: 1.4, d: 0.1, color: "var(--surface)" },
+  { x: -3.2, y: 0, z: -2.4, w: 0.1, h: 1.4, d: 4.8, color: "var(--surface)" },
+  { x: 0.8, y: 0, z: -2.4, w: 0.1, h: 1.1, d: 1.6, color: "var(--surface)" },
+  { x: 0.8, y: 0, z: 0.1, w: 0.1, h: 1.1, d: 2.3, color: "var(--surface)" },
+  { x: 0.8, y: 0, z: -0.25, w: 2.4, h: 1.1, d: 0.1, color: "var(--surface)" },
+  { x: -2.8, y: 0.03, z: -1.6, w: 2.7, h: 0.03, d: 2.7, color: "var(--line)" },
+  { x: -2.8, y: 0.05, z: -1.9, w: 2.5, h: 0.45, d: 0.75, color: "var(--paper)" },
+  { x: -2.8, y: 0.05, z: -1.2, w: 0.7, h: 0.4, d: 1.7, color: "var(--paper)" },
+  { x: -2.8, y: 0.5, z: -1.9, w: 2.5, h: 0.12, d: 0.12, color: "var(--line)" },
   {
     x: -1.7,
     y: 0.05,
@@ -34,14 +34,14 @@ const solids: Solid[] = [
     w: 1.2,
     h: 0.35,
     d: 0.7,
-    color: "#b8442d",
+    color: "var(--accent)",
     accent: true,
   },
-  { x: -0.4, y: 0.05, z: -1.8, w: 0.8, h: 0.28, d: 0.8, color: "#c9c4b8" },
-  { x: -2.5, y: 0.04, z: 1.3, w: 2.7, h: 0.06, d: 0.65, color: "#f7f4ed" },
-  { x: -2.4, y: 0.1, z: 1.35, w: 0.06, h: 0.7, d: 0.5, color: "#a4a397" },
-  { x: 0.0, y: 0.1, z: 1.35, w: 0.06, h: 0.7, d: 0.5, color: "#a4a397" },
-  { x: -2.5, y: 0.8, z: 1.3, w: 2.7, h: 0.08, d: 0.65, color: "#d2cbbf" },
+  { x: -0.4, y: 0.05, z: -1.8, w: 0.8, h: 0.28, d: 0.8, color: "var(--line)" },
+  { x: -2.5, y: 0.04, z: 1.3, w: 2.7, h: 0.06, d: 0.65, color: "var(--surface)" },
+  { x: -2.4, y: 0.1, z: 1.35, w: 0.06, h: 0.7, d: 0.5, color: "var(--muted)" },
+  { x: 0.0, y: 0.1, z: 1.35, w: 0.06, h: 0.7, d: 0.5, color: "var(--muted)" },
+  { x: -2.5, y: 0.8, z: 1.3, w: 2.7, h: 0.08, d: 0.65, color: "var(--line)" },
   {
     x: -1.7,
     y: 0.9,
@@ -49,17 +49,17 @@ const solids: Solid[] = [
     w: 0.55,
     h: 0.35,
     d: 0.06,
-    color: "#b8442d",
+    color: "var(--accent)",
     accent: true,
   },
-  { x: 1.2, y: 0.06, z: 0.3, w: 1.6, h: 0.25, d: 1.8, color: "#cec8ba" },
-  { x: 1.2, y: 0.3, z: 0.3, w: 1.6, h: 0.16, d: 1.8, color: "#f7f4ed" },
-  { x: 1.2, y: 0.46, z: 1.4, w: 1.6, h: 0.04, d: 0.7, color: "#c29771" },
-  { x: 1.35, y: 0.46, z: 0.42, w: 0.55, h: 0.1, d: 0.4, color: "#f7f4ed" },
-  { x: 2.08, y: 0.46, z: 0.42, w: 0.55, h: 0.1, d: 0.4, color: "#f7f4ed" },
-  { x: 1.15, y: 0.02, z: -2.0, w: 1.6, h: 0.65, d: 0.6, color: "#d5cbb8" },
-  { x: 1.15, y: 0.67, z: -2.0, w: 1.6, h: 0.04, d: 0.6, color: "#f7f4ed" },
-  { x: 2.75, y: 0.05, z: -1.9, w: 0.22, h: 0.55, d: 0.22, color: "#92a18b" },
+  { x: 1.2, y: 0.06, z: 0.3, w: 1.6, h: 0.25, d: 1.8, color: "var(--surface-soft)" },
+  { x: 1.2, y: 0.3, z: 0.3, w: 1.6, h: 0.16, d: 1.8, color: "var(--surface)" },
+  { x: 1.2, y: 0.46, z: 1.4, w: 1.6, h: 0.04, d: 0.7, color: "var(--line)" },
+  { x: 1.35, y: 0.46, z: 0.42, w: 0.55, h: 0.1, d: 0.4, color: "var(--surface)" },
+  { x: 2.08, y: 0.46, z: 0.42, w: 0.55, h: 0.1, d: 0.4, color: "var(--surface)" },
+  { x: 1.15, y: 0.02, z: -2.0, w: 1.6, h: 0.65, d: 0.6, color: "var(--surface-soft)" },
+  { x: 1.15, y: 0.67, z: -2.0, w: 1.6, h: 0.04, d: 0.6, color: "var(--surface)" },
+  { x: 2.75, y: 0.05, z: -1.9, w: 0.22, h: 0.55, d: 0.22, color: "var(--muted)" },
 ];
 
 const roomRegions: Record<
@@ -145,7 +145,7 @@ export function SpatialDemo({ compact = false }: { compact?: boolean }) {
           i === 0
             ? -999 + j
             : points.reduce((total, point) => total + depth(point), 0) / 4,
-        fill: wireframe ? "#f5efe5" : s.color,
+        fill: wireframe ? "var(--paper)" : s.color,
         opacity: j === 0 ? 1 : j === 1 ? 0.82 : 0.65,
         accent: s.accent,
       }));
@@ -213,7 +213,7 @@ export function SpatialDemo({ compact = false }: { compact?: boolean }) {
               <path
                 d="M30 0H0V30"
                 fill="none"
-                stroke="#d9cbbb"
+                stroke="var(--line)"
                 strokeWidth="0.55"
               />
             </pattern>
@@ -224,11 +224,11 @@ export function SpatialDemo({ compact = false }: { compact?: boolean }) {
             cy="378"
             rx="222"
             ry="44"
-            fill="#28251f"
+            fill="var(--ink)"
             opacity="0.035"
           />
           <g
-            stroke="#777970"
+            stroke="var(--muted)"
             strokeWidth={wireframe ? "0.9" : "0.65"}
             strokeLinejoin="round"
           >
@@ -238,7 +238,7 @@ export function SpatialDemo({ compact = false }: { compact?: boolean }) {
                 points={face.points}
                 fill={face.fill}
                 fillOpacity={face.opacity}
-                stroke={face.accent ? "#b8442d" : undefined}
+                stroke={face.accent ? "var(--accent)" : undefined}
               />
             ))}
           </g>
@@ -246,37 +246,16 @@ export function SpatialDemo({ compact = false }: { compact?: boolean }) {
             points={regionPoints
               .map((point) => project(point).join(","))
               .join(" ")}
-            fill="#b8442d"
+            fill="var(--accent)"
             fillOpacity="0.06"
-            stroke="#b8442d"
+            stroke="var(--accent)"
             strokeWidth="1.5"
             strokeDasharray="5 4"
           />
-          <g stroke="#b8442d" strokeWidth="1" fill="none">
+          <g stroke="var(--accent)" strokeWidth="1" fill="none">
             <path d="M42 396v48h48M638 104V56h-48" />
             <path d="M55 56h14m-7-7v14M612 438h14m-7-7v14" />
           </g>
-          <text
-            x="48"
-            y="474"
-            fill="#62645e"
-            fontSize="10"
-            fontFamily="monospace"
-            letterSpacing="1.4"
-          >
-            {mode === "plan" ? "PLAN VIEW" : "AXONOMETRIC VIEW"} · SAMPLE
-            GEOMETRY
-          </text>
-          <text
-            x="633"
-            y="474"
-            textAnchor="end"
-            fill="#b8442d"
-            fontSize="10"
-            fontFamily="monospace"
-          >
-            {camera.angle.toFixed(0)}°
-          </text>
         </svg>
         <div className="room-selector" aria-label="Select a room">
           {[

@@ -24,7 +24,7 @@ export default async function CaseStudy({ params }: Props) {
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
   return (
-    <main id="main-content" className="container inner-page case-page">
+    <main id="main-content" tabIndex={-1} className="container inner-page case-page">
       <Link href="/work" className="text-link">
         <ArrowLeft size={15} aria-hidden="true" /> All work
       </Link>

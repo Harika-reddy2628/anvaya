@@ -1,18 +1,24 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { ArrowUpRight, Check, Copy, Download, Pencil } from "lucide-react";
 import { services, studio, type ServiceId } from "../../lib/studio";
 import { useProject } from "./ProjectContext";
 
+const subscribe = () => () => {};
+
 export function BriefBuilder({
   initialService,
   retainer = false,
+  showPricing = true,
 }: {
   initialService?: ServiceId;
   retainer?: boolean;
+  showPricing?: boolean;
 }) {
-  const { selected, select } = useProject();
+  const { selected, selectionRevision, select } = useProject();
+  // Prevent a native form request before the local-only handler is available.
+  const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
   const [override, setOverride] = useState<ServiceId | undefined>(
     initialService,
   );
@@ -21,7 +27,15 @@ export function BriefBuilder({
   const service = services.find((item) => item.id === chosen)!;
   const [monthly, setMonthly] = useState(retainer);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [brief, setBrief] = useState("");
+  const [prepared, setPrepared] = useState<{
+    text: string;
+    service: ServiceId;
+    monthly: boolean;
+    selectionRevision: number;
+  } | null>(null);
+  const brief = prepared?.service === chosen && prepared.monthly === monthly
+    && prepared.selectionRevision === selectionRevision
+    ? prepared.text : "";
   const [feedback, setFeedback] = useState("");
   const result = useRef<HTMLDivElement>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -66,22 +80,23 @@ export function BriefBuilder({
       String(data.get("context") || "Not specified"),
       "",
       `Integrations: ${data.get("integrations") || "To be scoped"}`,
-      `Budget: ${data.get("budget") || "To be discussed"}`,
+      ...(showPricing ? [`Budget: ${data.get("budget") || "To be discussed"}`] : []),
       `Desired deadline: ${data.get("deadline") || "Flexible / to be agreed"}`,
       "",
-      `Indicative range: ${price}`,
-      `Timeline: ${monthly ? "Monthly scope to be agreed" : service.timeline}`,
-      "",
-      "ESTIMATE ASSUMPTIONS",
-      service.scope,
-      "Prices are indicative; the final quote follows an agreed scope. Third-party subscriptions and platform usage are scoped separately.",
-      "",
+      ...(showPricing ? [
+        `Indicative range: ${price}`,
+        `Timeline: ${monthly ? "Monthly scope to be agreed" : service.timeline}`,
+        "", "ESTIMATE ASSUMPTIONS", service.scope,
+        "Prices are indicative; the final quote follows an agreed scope. Third-party subscriptions and platform usage are scoped separately.", "",
+      ] : []),
       "HANDOVER",
-      "100% client ownership after final payment. 50% upfront / 50% on final verified delivery, or agreed fully funded platform escrow. 14-day technical defect warranty.",
+      showPricing
+        ? "100% client ownership after final payment. 50% upfront / 50% on final verified delivery, or agreed fully funded platform escrow. 14-day technical defect warranty."
+        : "Source code, documentation, and applicable master assets are handed over under the agreed project terms.",
       "",
       "This brief has been prepared locally. It has not been submitted or sent.",
     ].join("\n");
-    setBrief(text);
+    setPrepared({ text, service: chosen, monthly, selectionRevision });
     setFeedback("");
     requestAnimationFrame(() => result.current?.focus());
   }
@@ -168,12 +183,13 @@ export function BriefBuilder({
             <label htmlFor="brief-service">What are we building?</label>
             <select
               id="brief-service"
+              disabled={!hydrated}
               value={chosen}
               onChange={(event) => {
                 const value = event.target.value as ServiceId;
                 setOverride(value);
                 select(value);
-                setBrief("");
+                setPrepared(null);
               }}
             >
               {services.map((item) => (
@@ -243,8 +259,8 @@ export function BriefBuilder({
             />
           </div>
         </details>
-        <div className="form-row">
-          <div className="field">
+        <div className={showPricing ? "form-row" : "form-row form-row-single"}>
+          {showPricing && <div className="field">
             <label htmlFor="brief-budget">Budget (USD)</label>
             <select id="brief-budget" name="budget" defaultValue="">
               <option value="">Let’s discuss</option>
@@ -253,7 +269,7 @@ export function BriefBuilder({
               <option>$3,500–$5,000</option>
               <option>$5,000+</option>
             </select>
-          </div>
+          </div>}
           <div className="field">
             <label htmlFor="brief-deadline">
               Desired deadline <span className="optional">optional</span>
@@ -264,28 +280,32 @@ export function BriefBuilder({
         <label className="retainer-checkbox">
           <input
             type="checkbox"
+            disabled={!hydrated}
             checked={monthly}
             onChange={(event) => {
               setMonthly(event.target.checked);
-              setBrief("");
+              setPrepared(null);
             }}
           />{" "}
           I’m looking for an ongoing engineering partner.
         </label>
         <div className="form-actions">
-          <button className="button button-accent magnetic" type="submit">
+          <button className="button button-accent magnetic" type="submit" disabled={!hydrated}>
             Prepare brief <ArrowUpRight size={17} aria-hidden="true" />
           </button>
           <span>
             Prepared in your browser. Nothing is sent.
           </span>
         </div>
+        <noscript>
+          <p>JavaScript is needed to prepare your brief locally. You can still review the services and project scope.</p>
+        </noscript>
       </form>
       <aside className="brief-summary">
         <span className="eyebrow">YOUR STARTING POINT</span>
         <h3>{monthly ? "An engineering partner." : service.title}</h3>
         <p>{service.description}</p>
-        <div className="estimate">
+        {showPricing && <div className="estimate">
           <span>INDICATIVE INVESTMENT</span>
           <strong>{price}</strong>
           <small>
@@ -293,7 +313,7 @@ export function BriefBuilder({
               ? "Monthly capacity and scope agreed together"
               : service.timeline}
           </small>
-        </div>
+        </div>}
         <ul className="deliverables">
           {(monthly
             ? [
@@ -309,7 +329,7 @@ export function BriefBuilder({
             </li>
           ))}
         </ul>
-        <div className="estimate-assumptions">
+        {showPricing && <div className="estimate-assumptions">
           <span className="eyebrow">ASSUMPTIONS, UP FRONT</span>
           <p>
             {monthly
@@ -320,7 +340,7 @@ export function BriefBuilder({
             Indicative range only. Final pricing follows scoping; third-party
             usage and subscriptions are agreed separately.
           </p>
-        </div>
+        </div>}
       </aside>
       {brief && (
         <div
@@ -358,7 +378,7 @@ export function BriefBuilder({
               type="button"
               className="text-link"
               onClick={() => {
-                setBrief("");
+                setPrepared(null);
                 form.current?.querySelector<HTMLInputElement>("input")?.focus();
               }}
             >

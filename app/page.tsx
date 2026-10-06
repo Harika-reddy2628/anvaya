@@ -1,19 +1,26 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { Hero } from "./components/studio/Hero";
 import { WorkStory } from "./components/studio/WorkStory";
-import { ConnectionStory } from "./components/studio/ConnectionStory";
 import { ServiceExplorer } from "./components/studio/ServiceExplorer";
 import { EngineeringExplorer } from "./components/studio/EngineeringExplorer";
 import { BriefBuilder } from "./components/studio/BriefBuilder";
-import { projects, packages, faqs } from "./lib/studio";
+import { projects } from "./lib/studio";
 
 const selectedWork = [
   "spatial-engine",
   "guild",
   "oppy",
 ].map((slug) => projects.find((project) => project.slug === slug)!);
-const engagements = [packages[1], packages[0], packages[2]];
+
+const faqs = [
+  { question: "What can we build together?", answer: "A web or mobile product, an AI workflow, a spatial experience, or an interface improvement. We define the work around the problem, your current systems, and the outcome you need." },
+  { question: "How do we define the scope?", answer: "We agree the core workflows, deliverables, integrations, access, and acceptance criteria before work begins. Larger products can be split into separately scoped releases." },
+  { question: "Can you work with an existing product or team?", answer: "Yes. We can modernize an interface, improve performance, add an AI workflow, or build a spatial experience around an existing product. The work is scoped against your current systems and integration requirements." },
+  { question: "How will we review progress?", answer: "We share working previews so you can review behavior and direction. Review milestones and acceptance criteria are agreed during scoping, with remote, asynchronous communication from Bengaluru." },
+  { question: "What happens at handover?", answer: "The agreed source code, repositories, deployment configuration, documentation, and applicable master 3D assets are handed over under the project terms. You can continue with your own team." },
+  { question: "What support follows delivery?", answer: "Projects include a technical defect warranty. Further development can be scoped separately or through an ongoing engineering engagement. The agreed project terms define the coverage." },
+];
 
 const milestones = [
   {
@@ -22,7 +29,7 @@ const milestones = [
     description:
       "A clear problem. An achievable scope. Shared acceptance criteria.",
     detail:
-      "We define the deliverables, architecture, integrations, access, review points, and price before kickoff.",
+      "We define the deliverables, architecture, integrations, access, and review points before kickoff.",
   },
   {
     name: "Make it work.",
@@ -43,17 +50,16 @@ const milestones = [
   {
     name: "Put it in your hands.",
     phase: "LAUNCH",
-    description: "Production delivery, documentation, and complete ownership.",
+    description: "Production delivery, documentation, and source handover.",
     detail:
-      "On final verified delivery and payment, you receive source code, repositories, deployment configurations, and applicable master 3D assets. A 14-day technical defect warranty follows delivery.",
+      "Final delivery includes the agreed source code, deployment configuration, documentation, and applicable master assets. Handover and support follow the project terms.",
   },
 ];
 
 export default function HomePage() {
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <Hero />
-      <ConnectionStory />
       <section className="work-section section" id="work">
         <div className="section-heading container" data-reveal>
           <div>
@@ -94,7 +100,7 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <ServiceExplorer />
+          <ServiceExplorer showPricing={false} />
         </div>
       </section>
       <section className="process-section section container" id="process">
@@ -110,7 +116,7 @@ export default function HomePage() {
           <div className="section-heading-aside">
             <p>
               Agree the deliverables, review working previews, and receive the
-              source and documentation after final payment.
+              source and documentation at handover.
             </p>
           </div>
         </div>
@@ -133,11 +139,7 @@ export default function HomePage() {
         </div>
         <div className="process-note">
           <span className="small-square" />
-          <p>
-            MVPs & agentic pipelines: <strong>14 calendar days.</strong> Spatial
-            assets: <strong>48 hours–5 business days.</strong> Scope and inputs
-            agreed before kickoff.
-          </p>
+          <p>Scope, review milestones, and handover are agreed before work begins.</p>
         </div>
       </section>
       <section className="engineering-section section">
@@ -161,98 +163,11 @@ export default function HomePage() {
           <EngineeringExplorer />
         </div>
       </section>
-      <section className="pricing-section section container" id="pricing">
-        <div className="section-heading" data-reveal>
-          <div>
-            <span className="eyebrow section-kicker">
-              <span>05</span> WORKING TOGETHER
-            </span>
-            <h2>
-              Choose how we work together<span className="accent">.</span>
-            </h2>
-          </div>
-          <div className="section-heading-aside">
-            <p>
-              A fixed-scope sprint, a spatial project, or an ongoing engineering
-              partnership.
-            </p>
-          </div>
-        </div>
-        <div className="pricing-grid">
-          {engagements.map((item, index) => (
-            <article
-              className={`price-card ${item.id === "product" ? "price-featured" : ""}`}
-              key={item.label}
-              data-reveal
-            >
-              <div className="price-overview">
-                <div className="price-top">
-                  <span className="eyebrow">
-                    0{index + 1} /{" "}
-                    {item.id === "product"
-                      ? "FLAGSHIP OFFER"
-                      : item.id === "spatial"
-                        ? "PROJECT"
-                        : "RETAINER"}
-                  </span>
-                  {item.id === "product" && (
-                    <span className="price-pill">14-day delivery</span>
-                  )}
-                </div>
-                <h3>{item.label}</h3>
-                <p className="price-audience">{item.audience}</p>
-              </div>
-              <div className="price-investment">
-                <div className="price-value">
-                  {item.price}
-                  <span>{item.unit}</span>
-                </div>
-                <span className="price-local">{item.local}</span>
-                <div className="price-time">{item.timeline}</div>
-              </div>
-              <div className="price-details">
-                <ul className="deliverables">
-                  {item.features.map((feature) => (
-                    <li key={feature}>
-                      <Check size={15} aria-hidden="true" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <p className="price-note">{item.note}</p>
-                <Link
-                  className="text-link"
-                  href={
-                    index === 2
-                      ? "/project?engagement=retainer"
-                      : `/project?service=${item.id}`
-                  }
-                >
-                  Scope this engagement{" "}
-                  <ArrowUpRight size={17} aria-hidden="true" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="pricing-terms">
-          <span>
-            50% upfront · 50% on verified delivery
-            <br />
-            Or fully funded, agreed platform escrow.
-          </span>
-          <span>
-            100% ownership after final payment.
-            <br />
-            14-day technical defect warranty on projects.
-          </span>
-        </div>
-      </section>
       <section className="studio-section section" id="studio">
         <div className="container studio-grid">
           <div data-reveal>
             <span className="eyebrow section-kicker">
-              <span>06</span> THE COLLECTIVE
+              <span>05</span> THE COLLECTIVE
             </span>
             <div className="studio-sanskrit" lang="sa">
               अन्वय
@@ -298,10 +213,10 @@ export default function HomePage() {
         <div className="faq-layout">
           <div data-reveal>
             <span className="eyebrow section-kicker">
-              <span>07</span> GOOD QUESTIONS
+              <span>06</span> GOOD QUESTIONS
             </span>
             <h2>
-              Scope, payment, and handover<span className="accent">.</span>
+              Working with Anvaya<span className="accent">.</span>
             </h2>
             <p>
               The practical details of working with Anvaya.
@@ -326,7 +241,7 @@ export default function HomePage() {
           <div className="section-heading" data-reveal>
             <div>
               <span className="eyebrow section-kicker">
-                <span>08</span> YOUR PROJECT
+                <span>07</span> YOUR PROJECT
               </span>
               <h2>
                 Prepare your project brief<span className="accent">.</span>
@@ -334,12 +249,12 @@ export default function HomePage() {
             </div>
             <div className="section-heading-aside">
               <p>
-                Outline your project, budget, and timeline. Prepare a brief you
+                Outline your project, current context, and timeline. Prepare a brief you
                 can copy or download; nothing is sent from this site.
               </p>
             </div>
           </div>
-          <BriefBuilder />
+          <BriefBuilder showPricing={false} />
         </div>
       </section>
     </main>

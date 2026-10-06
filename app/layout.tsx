@@ -43,11 +43,11 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Anvaya — From ambitious idea to working product",
+    default: "Anvaya — Engineering, connected",
     template: "%s — Anvaya",
   },
   description:
-    "A Bengaluru engineering collective building software, AI workflows, and spatial 3D experiences. Focused 14-day sprints. Working globally.",
+    "A Bengaluru engineering collective connecting product engineering, AI workflows, spatial 3D, and interface design around your project.",
   icons: { icon: "/icon.svg" },
 };
 

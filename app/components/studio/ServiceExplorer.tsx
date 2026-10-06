@@ -1,35 +1,29 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useId, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { services } from "../../lib/studio";
 import { useProject } from "./ProjectContext";
-import { animate, createScope } from "animejs";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
-export function ServiceExplorer() {
+const subscribe = () => () => {};
+
+export function ServiceExplorer({ showPricing = true }: { showPricing?: boolean }) {
   const { selected, select } = useProject();
+  const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
   const id = useId();
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   const panel = useRef<HTMLDivElement>(null);
   const service = services.find((item) => item.id === selected)!;
-  const initials = ["P", "A", "S", "I"];
-
-  useEffect(() => {
-    const scope = createScope({
-      root: panel.current!,
-      mediaQueries: { reduce: "(prefers-reduced-motion: reduce)" },
-    }).add((self) => {
-      if (!self || self.matches.reduce) return;
-      animate("[data-service-copy]", {
-        opacity: [0, 1],
-        y: [10, 0],
-        duration: 550,
-        ease: "outCubic",
-      });
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from("[data-service-copy]", { y: 6, duration: 0.25, ease: "power2.out" });
     });
-    return () => scope.revert();
-  }, [selected]);
+    return () => media.revert();
+  }, { scope: panel, dependencies: [selected], revertOnUpdate: true });
 
   return (
     <div className="service-explorer" data-reveal>
@@ -47,6 +41,7 @@ export function ServiceExplorer() {
             key={item.id}
             id={`${id}-tab-${item.id}`}
             type="button"
+            disabled={!hydrated}
             role="tab"
             aria-selected={selected === item.id}
             aria-controls={`${id}-panel`}
@@ -79,9 +74,6 @@ export function ServiceExplorer() {
               tabs.current[next]?.focus();
             }}
           >
-            <span className="service-preview-initial" aria-hidden="true">
-              {initials[index]}
-            </span>
             <span className="service-number">{item.number}</span>
             <span>{item.title}</span>
             <ArrowUpRight size={22} strokeWidth={1.5} aria-hidden="true" />
@@ -96,9 +88,6 @@ export function ServiceExplorer() {
         aria-labelledby={`${id}-tab-${service.id}`}
         tabIndex={0}
       >
-        <span className="service-initial" aria-hidden="true">
-          {initials[services.findIndex((item) => item.id === selected)]}
-        </span>
         <div className="service-copy" data-service-copy>
           <span className="eyebrow">{service.name}</span>
           <h3>{service.title}</h3>
@@ -112,10 +101,10 @@ export function ServiceExplorer() {
             ))}
           </ul>
           <div className="service-bottom">
-            <span className="service-price">
+            {showPricing && <span className="service-price">
               {service.estimate}
               <small>{service.timeline}</small>
-            </span>
+            </span>}
             <Link
               className="button button-accent magnetic"
               href={`/project?service=${service.id}`}

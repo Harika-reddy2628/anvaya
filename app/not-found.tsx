@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main id="main-content" className="container inner-page not-found-page">
+    <main id="main-content" tabIndex={-1} className="container inner-page not-found-page">
       <span className="eyebrow">404 / A MISSING CONNECTION</span>
       <h1>
         This page hasn’t

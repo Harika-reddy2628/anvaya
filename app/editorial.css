@@ -16,7 +16,7 @@
   max-width: 360px;
 }
 .text-link {
-  min-height: 38px;
+  min-height: 44px;
   gap: 18px;
 }
 .button {
@@ -27,7 +27,7 @@
   border-color: var(--ink);
 }
 .site-header {
-  background: rgb(246 243 235 / 94%);
+  background: rgb(238 239 245 / 94%);
   backdrop-filter: blur(12px);
 }
 .header-inner {
@@ -41,7 +41,7 @@
   color: var(--ink);
   background: transparent;
   padding: 8px 0;
-  min-height: 38px;
+  min-height: 44px;
   border-bottom: 1px solid var(--ink);
 }
 .header-cta:hover {
@@ -304,7 +304,7 @@
 .price-pill {
   background: none;
   color: var(--accent);
-  border: 1px solid #b8442d55;
+  border: 1px solid var(--line);
   padding: 3px 7px;
   border-radius: 0;
 }
@@ -354,20 +354,20 @@
 }
 .studio-definition {
   max-width: 360px;
-  color: #c7cabe;
-  border-color: #57594d;
+  color: var(--on-dark-secondary);
+  border-color: var(--line-dark);
 }
 .studio-grid p {
   max-width: 570px;
-  color: #c7cabe;
+  color: var(--on-dark-secondary);
 }
 .studio-mantra {
   margin-top: 35px;
   padding-block: 25px;
-  border-color: #57594d;
+  border-color: var(--line-dark);
 }
 .studio-global {
-  color: #c7cabe;
+  color: var(--on-dark-secondary);
 }
 .faq-layout {
   grid-template-columns: 0.8fr 1.2fr;
@@ -391,6 +391,9 @@
   border: 0;
   border-radius: 0;
   padding: 0;
+}
+.form-row-single {
+  grid-template-columns: 1fr;
 }
 .form-heading {
   margin-bottom: 30px;
@@ -507,6 +510,13 @@
 }
 .case-narrative > section {
   margin-bottom: 50px;
+}
+.case-narrative h2 {
+  margin-top: 16px;
+}
+.case-narrative p {
+  margin-top: 20px;
+  max-width: 65ch;
 }
 .evidence-note {
   border-radius: 0;

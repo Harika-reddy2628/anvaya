@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 export default function WorkPage() {
   return (
-    <main id="main-content" className="container inner-page">
+    <main id="main-content" tabIndex={-1} className="container inner-page">
       <div className="page-heading" data-reveal>
         <span className="eyebrow section-kicker">
           <span>INDEX</span> OUR WORK

@@ -1,14 +1,20 @@
 # Anvaya Studio
 
-An Awwwards-inspired, client-first redesign following `/Users/Harika/Downloads/anvaya_design.md` and the owner's approved cinematic editorial direction. The current homepage adapts the visual rhythm of https://www.eugeniagrab.com/en: warm ivory, rose-brown accents, locally hosted Cormorant and Inter, offset serif headlines, five numbered work scenes, oversized service initials, centered process/FAQ accordions, and a taupe footer. An original dreamy glass-lotus background, inspired by the owner's three supplied image references, and a quiet Sanskrit definition retain Anvaya’s Indian connection. Founders and CTOs lead the positioning; agency content reflects the owner's confirmed services, prices, payment, ownership, and warranty terms. No reference-site artwork, source code, copy, or credentials are reused.
+This isolated worktree delivers the approved copy and typography polish, followed by a content-focused hero redesign. The site uses cool pale surfaces, black Inter typography, restrained cobalt accents, and a small Indic signature. The hero explains the four services, the working process, and the collective's strengths through a direct editorial layout.
+
+The separate Lusion-inspired connector-scene implementation continues in the main checkout. This branch does not complete the Three.js hero/poster checkpoint or claim the entire redesign is finished. Integration guidance is in `docs/typography-integration-notes-2026-10-06.md`.
 
 ## Development
 
+Use Node 22 LTS and the committed lockfile:
+
 ```bash
+npm ci
+npx playwright install chromium webkit
 npm run dev
 ```
 
-Open http://localhost:3000. In environments that block Turbopack’s worker ports, use `npm run dev -- --webpack`.
+Open http://localhost:3000. Use `npm run dev -- --webpack` if the environment blocks Turbopack worker ports. This worktree's review server uses port 3110 so it can run beside the redesign.
 
 ## Verification
 
@@ -18,53 +24,34 @@ npm run build -- --webpack
 npm run test:e2e
 ```
 
-Browser checks start their own production server on port 3107 and cover desktop, mobile, and reduced motion. They use installed Google Chrome on macOS; elsewhere install Playwright Chromium (`npx playwright install chromium`) or set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. Screenshots and failure traces are written to ignored `test-results/`.
+Build before the suite: it starts its own production server, normally on port 3107. Set `PLAYWRIGHT_PORT=3117` when another checkout is running tests. Coverage includes Chromium desktop, Chromium mobile emulation, reduced motion, WebKit desktop and WebKit mobile emulation. A Chrome executable override applies only to Chromium projects. Actual macOS Safari and physical iPhone checks remain separate from Playwright WebKit coverage.
 
-## Content and interactions
+Screenshots and traces go to ignored `test-results/`. Visual-review evidence and the delivery report are described in `docs/typography-rollout-2026-10-06.md`.
 
-- `app/lib/studio.ts`: services, six project studies, prices, FAQs, and public contact settings.
-- `app/globals.css`, `app/editorial.css`, and `app/reference.css`: shared tokens, typography, responsive layouts, service panels, accordions, and pricing comparisons across all routes.
-- `app/components/studio/Brand.tsx`: an uppercase Cormorant wordmark shared by the fixed header and centered footer; the favicon remains a simple monogram.
-- `app/components/studio/Hero.tsx`: four offset Cormorant lines, readable HTML positioning and project actions, immediate responsive fallback artwork, and finite masked anime.js text reveals.
-- `app/components/studio/HeroBackdrop.tsx`: progressive enhancement of the original glass-lotus picture. Anime.js owns the finite 1.8-second image entrance; separate GSAP wrappers own slow floating movement, fine-pointer parallax, and 18px desktop scroll drift. The owner-requested water cursor is a quiet glass ring around the native pointer, with real image refraction from cursor trails and clicks in `hero-water.ts`. The optional single-quad shader is loaded only for fine desktop pointers, capped at 30fps and DPR 1, and stopped offscreen or when the tab is hidden. A keyboard-accessible Pause/Resume control stops all background motion. Touch devices keep gentle drift without a cursor or WebGL; reduced motion stays static. Route changes, pauses, preference changes, image failures, and context loss retain the original picture and release graphics/listeners. The previous `HeroArtwork.tsx` is preserved but no longer imported.
-- `app/components/studio/ConnectionStory.tsx`: narrow introductory copy, thin vertical arrows, and original SVG botanical linework with slight scroll response.
-- `app/components/studio/WorkStory.tsx`: five numbered, tonally progressing portfolio scenes with honest public/internal/anonymous provenance. Each scene pins briefly on sufficiently tall desktop viewports only. Mobile, narrow windows, reduced motion, and no-JavaScript views remain normally stacked; resizing, preference changes, and navigation remove pins. The Spatial Web Engine scene keeps the interactive sample controls.
-- `app/components/studio/ServiceExplorer.tsx`: outcome-focused panel with a large initial, four keyboard-accessible previews, finite anime.js content transitions, and shared brief selection.
-- `app/components/studio/StudioIntro.tsx`: a Bellhop-inspired, approximately 3.2-second monogram introduction. A small, centered Anvaya `A.` alternates between solid/outline Hind and Sahitya styles on ivory, then fades into the hero. No downloaded GIF, progress bar, counter, subtitle, or ornamental symbols. Shows once per tab session, supports Skip/Escape, bypasses reduced motion and direct section links, and restores focus/scroll access. The typography sequence is decorative, not measured resource progress.
-- `app/components/studio/Motion.tsx`: short GSAP ScrollTrigger reveals and anime.js drawing for technical schematics. No magnetic buttons, rotating motifs, or footer parallax.
-- `app/components/studio/SpatialDemo.tsx`: interactive sample geometry with anime.js camera transitions, drag rotation, accessible slider, room selection, plan view, and wireframe.
-- `app/components/studio/BriefBuilder.tsx`: service-aware scope estimates, validation, downloadable/copyable project briefs, and optional email drafts.
+## Delivered behavior
 
-Routes include `/`, `/work`, six `/work/[slug]` pages, four `/services/[slug]` pages, `/project`, `/privacy`, and `/terms`. Motion respects reduced-motion preferences and cleans up on route changes. The intro temporarily pauses page interaction, with a five-second fail-open and no-JavaScript bypass; there is no scroll interception after it finishes.
+- Immediate HTML heading, four service links, project actions, expectations and specific strengths. No opening overlay, lotus imagery or water runtime loads through the active hero.
+- One shared palette across homepage, work, case studies, services, project and legal pages. Shared font roles live in `app/typography.css`; layout stylesheets no longer compete over typography.
+- Local Inter for headings, navigation, forms and body copy; Sahitya/Hind for Indic text; Geist Mono for technical previews. Body and inputs use 16px text, navigation/actions 14px, metadata 12px, and the mobile headline starts at 42px.
+- No homepage pricing: price cards, estimates, budget fields, payment details and pricing FAQ entries are omitted. The homepage's locally generated and downloaded brief also omits these details. Service pages, `/project` and legal terms retain the existing prices and commercial terms.
+- Three homepage project examples; all six projects remain available at `/work`. Portfolio chapters use native scrolling and honest provenance labels.
+- Service controls precede their panel and support keyboard navigation. Homepage service selection and the brief stay synchronized in both directions. Changing service or engagement invalidates an outdated prepared result.
+- Process and FAQ accordions show expansion controls. Case studies use short semantic headings followed by readable narrative paragraphs.
+- The mobile header retains a project action and 44px control heights. Skip links move keyboard focus to the main landmark.
+- Briefs are validated, prepared, copied and downloaded locally. Nothing is submitted. Preparation stays disabled until the local handler is available; disabled JavaScript shows an explanation instead of allowing a native form request.
 
-Anime.js research and lifecycle decisions are documented in `ANIMEJS_DOCS.md`, with project-scoped guidance in `.gemini/skills/animejs/SKILL.md`. Local Firecrawl was offline (Docker daemon stopped); the owner approved the fallback to official documentation.
+Routes remain `/`, `/work`, six `/work/[slug]` pages, four `/services/[slug]` pages, `/project`, `/privacy` and `/terms`.
 
-## Original artwork
+## Motion and media
 
-The active hero uses an original AI-generated glass-lotus water garden, created with the built-in image-generation tool from the owner's three WhatsApp image references. Its calm center, translucent blush petals, muted jade glass leaves, and soft refracted daylight are adapted for dark editorial typography. CSS veils keep the headline and actions readable. The decorative art is not presented as a client project.
+The active hero combines server-rendered text and native links with an original generated connector image. The local 1190 × 595 WebP is 27,148 bytes; `next/image` serves responsive derivatives and reserves its dimensions. The image stays static under all motion preferences. Its committed source, exact prompt and provenance are recorded in [the artwork manifest](docs/anvaya-connectors-art-manifest.md). Regenerate the runtime derivative with `node scripts/prepare-connectors-art.mjs`.
 
-`public/art/dreamy-lotus-desktop.webp` is ~160 KB; the portrait mobile crop is ~85 KB. The preserved original is `assets/hero/dreamy-lotus-source.png`. Reference roles, constraints, and the full final prompt are recorded in `docs/dreamy-lotus-art-direction.md`. Regenerate the optimized variants with:
+GSAP owns restrained section movement and service-panel transitions. Content stays visible before scripts initialize; reduced-motion changes cancel owned transforms. The interactive spatial work illustration retains its isolated camera animation. No portfolio pinning or blocking introduction is mounted.
 
-```bash
-node scripts/prepare-lotus-art.mjs assets/hero/dreamy-lotus-source.png
-```
+Archived glass-lotus components, assets and provenance remain in the repository for historical reproducibility. They are not requested by active routes. The separate connector-scene implementation must supply its own local poster, lifecycle/failure handling, desktop/mobile visual review and measured performance evidence before its checkpoint is complete.
 
-The earlier `public/art/palash.glb` (~502 KB), transparent posters, and procedural generation script are preserved but not fetched by the hero. Rebuild that archived study in a separate background Blender process, leaving any interactive session untouched:
+## Content and licensing
 
-```bash
-/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python scripts/build-palash.py
-```
+`app/lib/studio.ts` holds services, six project studies, prices and confirmed public contact settings. Homepage FAQs describe the working relationship without prices. The public email remains empty. No backend sending, booking service, testimonial, contact address or independently verified performance claim has been added.
 
-The archived script exports the model and renders both posters. The active hero uses locally hosted WebP images and no third-party asset requests. Its desktop water shader is optional; the original picture remains usable without a graphics context.
-
-## Items awaiting owner input
-
-- The owner withdrew the provisional email. `studio.email` is intentionally empty; WhatsApp and booking links are omitted. The brief builder currently prepares, copies, and downloads information locally. It does not submit an enquiry. Adding a confirmed email enables an explicitly labeled email-draft action; server-side sending requires an actual delivery service.
-- Product recordings, screenshots, production viewer assets, and public benchmark reports were not supplied. Previews are labeled illustrations or documented commands; numerical performance/test badges are not presented as independently verified evidence.
-- The anonymous quality harness intentionally excludes the private project name and client details.
-
-No deployment is performed by this redesign. The original dark hero components and older planning documents are preserved but no longer used by the homepage.
-
-Dependency review: `npm audit --omit=dev` reports no production advisories. The installed Next.js ESLint toolchain still reports a development-only transitive `braces` advisory; the audit's suggested forced downgrade is not applied because it would replace the project's Next.js 16 lint configuration with a different major version.
-
-Cormorant and Inter use self-hosted Latin variable WOFF2 files from the official Google Fonts service (~84 KB combined). Sahitya and Hind remain locally bundled for the Sanskrit signature and unchanged capital-A intro. All four families have OFL notices in `app/fonts/`. Geist Mono is bundled from the installed Next.js distribution with its OFL notice. No runtime font service is called. Oppy’s public command reference links to its npm package: https://www.npmjs.com/package/@dshenoyh/oppy-cli.
+Fonts are self-hosted with their OFL notices in `app/fonts/`. Cormorant remains archived but is no longer loaded. Geist Mono comes from the installed Next.js distribution with its license notice. No runtime font service or new third-party visual asset is used. Historical artwork provenance documents are preserved. No deployment was performed.

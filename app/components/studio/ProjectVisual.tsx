@@ -88,7 +88,7 @@ export function ProjectVisual({
           aria-label="Illustrative robotics control loop"
           role="img"
         >
-          <g stroke="#b8442d" opacity="0.2">
+          <g stroke="var(--accent)" opacity="0.2">
             {Array.from({ length: 9 }, (_, i) => (
               <path
                 key={i}
@@ -100,18 +100,18 @@ export function ProjectVisual({
             cx="230"
             cy="138"
             r="73"
-            stroke="#b8442d"
+            stroke="var(--accent)"
             strokeDasharray="4 6"
           />
-          <path d="M140 140h180M230 50v180" stroke="#b8442d" />
-          <rect x="211" y="119" width="38" height="38" rx="8" fill="#b8442d" />
+          <path d="M140 140h180M230 50v180" stroke="var(--accent)" />
+          <rect x="211" y="119" width="38" height="38" rx="8" fill="var(--accent)" />
           <path d="m218 138 12-10 12 10-12 10Z" stroke="white" />
-          <circle cx="140" cy="140" r="6" fill="#28251f" />
-          <circle cx="320" cy="140" r="6" fill="#28251f" />
+          <circle cx="140" cy="140" r="6" fill="var(--ink)" />
+          <circle cx="320" cy="140" r="6" fill="var(--ink)" />
           <path
             data-draw
             d="M140 140C140 36 320 36 320 140s-180 104-180 0"
-            stroke="#b8442d"
+            stroke="var(--accent)"
             strokeWidth="2"
           />
         </svg>

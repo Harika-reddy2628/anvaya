@@ -15,7 +15,7 @@ export default async function ProjectPage({
   const query = await searchParams;
   const service = services.find((item) => item.id === query.service)?.id;
   return (
-    <main id="main-content" className="container inner-page project-page">
+    <main id="main-content" tabIndex={-1} className="container inner-page project-page">
       <div className="page-heading" data-reveal>
         <span className="eyebrow section-kicker">
           <span>BRIEF</span> LET’S MAKE IT REAL

@@ -23,7 +23,7 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
   const project = projects.find((item) => item.slug === service.related)!;
   return (
-    <main id="main-content" className="container inner-page">
+    <main id="main-content" tabIndex={-1} className="container inner-page">
       <Link className="text-link" href="/#services">
         <ArrowLeft size={15} aria-hidden="true" /> All services
       </Link>

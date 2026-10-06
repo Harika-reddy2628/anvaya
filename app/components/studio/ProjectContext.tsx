@@ -1,17 +1,24 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useReducer, type ReactNode } from "react";
 import type { ServiceId } from "../../lib/studio";
 
 const ProjectContext = createContext<{
   selected: ServiceId;
+  selectionRevision: number;
   select: (value: ServiceId) => void;
 } | null>(null);
 
 export function ProjectProvider({ children }: { children: ReactNode }) {
-  const [selected, select] = useState<ServiceId>("product");
+  const [selection, select] = useReducer(
+    (state: { selected: ServiceId; selectionRevision: number }, value: ServiceId) =>
+      state.selected === value
+        ? state
+        : { selected: value, selectionRevision: state.selectionRevision + 1 },
+    { selected: "product", selectionRevision: 0 },
+  );
   return (
-    <ProjectContext.Provider value={{ selected, select }}>
+    <ProjectContext.Provider value={{ ...selection, select }}>
       {children}
     </ProjectContext.Provider>
   );
