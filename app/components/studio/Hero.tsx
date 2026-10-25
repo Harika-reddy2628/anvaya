@@ -1,20 +1,55 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Pause, Play } from "lucide-react";
+import type { HeroSceneStatus } from "./hero-scene/HeroScene";
 import styles from "./Hero.module.css";
 
-// Dynamic import with ssr: false for client-only interactive motion stage
-const KineticConnectorStage = dynamic(
-  () =>
-    import("./KineticConnectorStage").then((mod) => mod.KineticConnectorStage),
+// The renderer is client-only and loads after the stage is visible.
+const HeroScene = dynamic(
+  () => import("./hero-scene/HeroScene").then((mod) => mod.HeroScene),
   { ssr: false },
 );
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(reducedMotionQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
 export function Hero() {
-  const [isPaused, setIsPaused] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [armed, setArmed] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [status, setStatus] = useState<HeroSceneStatus>("poster");
+  // The server and reduced-motion users both receive the static poster.
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => true,
+  );
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setArmed(true);
+      observer.disconnect();
+    });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
+  const onStatus = useCallback((next: HeroSceneStatus) => setStatus(next), []);
+
+  const failed = status === "failed";
+  const live = armed && !reducedMotion && !failed;
+  const ready = live && status === "ready";
 
   return (
     <section
@@ -23,7 +58,6 @@ export function Hero() {
       data-cinematic-hero
     >
       <div className={`${styles.content} container`}>
-        {/* Top Text Layer: Expansive Typography */}
         <div className={styles.statement}>
           <span className={styles.overline}>
             SOFTWARE · AI WORKFLOWS · SPATIAL 3D
@@ -35,7 +69,6 @@ export function Hero() {
           </h1>
         </div>
 
-        {/* Supporting Copy & Immediate Actions */}
         <div className={styles.middleRow}>
           <p className={styles.introduction}>
             We help founders and CTOs build software, AI workflows, and
@@ -51,37 +84,55 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Inset Rounded Kinetic Stage (Desktop ~16:10, Mobile ~4:5) */}
-        <div className={styles.stageWrapper}>
-          <div className={styles.stage}>
-            {/* Live GSAP + Anime.js Kinetic Connector Stage */}
-            <div className={styles.canvasContainer}>
-              <KineticConnectorStage paused={isPaused} />
-            </div>
-
-            {/* Motion Control Toggle */}
+        <div
+          ref={stageRef}
+          className={styles.stage}
+          data-hero-motion
+          data-state={live ? status : failed ? "failed" : "poster"}
+        >
+          <picture
+            className={`${styles.poster} ${ready ? styles.posterHidden : ""}`}
+            data-hero-poster
+          >
+            <source
+              media="(max-width: 680px)"
+              srcSet="/art/anvaya-connectors-mobile.webp"
+              width={720}
+              height={900}
+            />
+            <img
+              src="/art/anvaya-connectors-desktop.webp"
+              width={1600}
+              height={1000}
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+          {live && (
+            <HeroScene
+              className={`${styles.canvas} ${ready ? styles.canvasReady : ""}`}
+              paused={paused}
+              onStatus={onStatus}
+            />
+          )}
+          {ready && (
             <button
               type="button"
               className={styles.motionControl}
-              aria-pressed={isPaused}
-              aria-label={
-                isPaused
-                  ? "Resume kinetic motion"
-                  : "Pause kinetic motion"
-              }
-              onClick={() => setIsPaused((prev) => !prev)}
+              onClick={() => setPaused((value) => !value)}
+              data-hero-motion-control
             >
-              {isPaused ? (
+              {paused ? (
                 <Play size={12} aria-hidden="true" />
               ) : (
                 <Pause size={12} aria-hidden="true" />
               )}
-              <span>{isPaused ? "Resume motion" : "Pause motion"}</span>
+              <span>{paused ? "Resume motion" : "Pause motion"}</span>
             </button>
-          </div>
+          )}
         </div>
 
-        {/* Bottom Metadata & Provenance Row */}
         <div className={styles.bottomRow}>
           <Link href="#pricing" className={styles.bottomLink}>
             14-day delivery sprints{" "}

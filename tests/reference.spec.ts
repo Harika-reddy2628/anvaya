@@ -21,7 +21,7 @@ test("reference typography, native pointer, and three work chapters", async ({
   expect(fonts.header).toBe("fixed");
   await expect(page.locator("[data-work-chapter]")).toHaveCount(3);
   await expect(page.locator("header .brand")).toHaveText("ANVAYA.");
-  await expect(page.locator("#hero-heading [data-hero-word]")).toHaveCount(3);
+  await expect(page.locator("#hero-heading")).toContainText("Working products.");
   await expect(page.locator(".connection-story")).toContainText(
     "The engineering your idea needs.",
   );
