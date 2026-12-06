@@ -3,7 +3,7 @@
   isolation: isolate;
   background: var(--canvas, #eeeff5);
   color: var(--ink, #111218);
-  padding-top: clamp(100px, 14vh, 140px);
+  padding-top: clamp(96px, 11vh, 120px);
   padding-bottom: clamp(48px, 8vh, 80px);
   overflow: clip;
 }
@@ -11,7 +11,7 @@
 .content {
   display: flex;
   flex-direction: column;
-  gap: clamp(24px, 4vh, 40px);
+  gap: clamp(20px, 3vh, 32px);
 }
 
 .statement {
@@ -34,7 +34,7 @@
 .headline {
   margin: 0;
   font-family: var(--font-sans, sans-serif);
-  font-size: clamp(2.625rem, 6.4vw, 5.5rem);
+  font-size: clamp(2.625rem, 5.6vw, 5.25rem);
   font-weight: 550;
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -119,55 +119,71 @@
   border-color: #b8bccb;
 }
 
-/* Rounded Inset 3D Stage */
-.stageWrapper {
-  width: 100%;
-  margin-top: 8px;
-}
-
+/* Rounded inset 3D stage: dimensions are reserved before any asset loads. */
 .stage {
   position: relative;
   width: 100%;
+  margin-top: 8px;
   aspect-ratio: 16 / 10;
+  max-height: calc(100svh - 120px);
+  min-height: 320px;
   border-radius: 24px;
-  background: var(--stage, #101116);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 50px -10px rgba(16, 17, 22, 0.35);
+  background:
+    radial-gradient(120% 90% at 58% 42%, #1c1f2a 0%, #13151c 46%, var(--stage, #101116) 100%);
   overflow: hidden;
+  isolation: isolate;
 }
 
 @media (max-width: 680px) {
   .stage {
     aspect-ratio: 4 / 5;
+    max-height: none;
     border-radius: 20px;
   }
 }
 
-.poster {
+.poster,
+.poster img {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  transition: opacity 0.6s ease-out;
-}
-
-.posterFaded {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.posterImg {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+}
+
+.poster img {
   display: block;
+  object-fit: cover;
 }
 
-.canvasContainer {
+/* Hidden only after the live canvas has fully faded in, so the stage never
+   flashes empty during the swap. */
+.posterHidden {
+  visibility: hidden;
+  transition: visibility 0s linear 0.5s;
+}
+
+.canvas {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.45s ease-out;
+}
+
+.canvasReady {
+  opacity: 1;
+}
+
+.canvas canvas {
+  display: block;
   width: 100%;
   height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas,
+  .posterHidden {
+    transition: none;
+  }
 }
 
 .motionControl {
@@ -178,8 +194,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 34px;
-  padding: 0 14px;
+  min-height: 44px;
+  padding: 0 16px;
   border-radius: 9999px;
   background: rgba(16, 17, 22, 0.75);
   backdrop-filter: blur(8px);
@@ -191,6 +207,11 @@
   font-weight: 500;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.motionControl:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
 
 .motionControl:hover {
